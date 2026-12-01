@@ -18,6 +18,7 @@ public class GetTest : BaseMockServerTest
                 "pingfederate"
               ],
               "connection_deletion_behavior": "allow",
+              "organization_deletion_behavior": "allow_if_empty",
               "third_party_client_access": {
                 "default_value": "allow",
                 "allowed_values": [

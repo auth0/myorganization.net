@@ -28,6 +28,7 @@ public record IdpOktaResponse : IJsonOnDeserialized
     [JsonPropertyName("attributes")]
     public IEnumerable<IdpUserAttributeMapItem>? Attributes { get; set; }
 
+    [JsonAccess(JsonAccessType.ReadOnly)]
     [Optional]
     [JsonPropertyName("id")]
     public string? Id { get; set; }
@@ -74,6 +75,7 @@ public record IdpOktaResponse : IJsonOnDeserialized
     [JsonPropertyName("is_enabled")]
     public bool? IsEnabled { get; set; }
 
+    [JsonAccess(JsonAccessType.ReadOnly)]
     [Optional]
     [JsonPropertyName("access_level")]
     public OrganizationAccessLevelEnum? AccessLevel { get; set; }
@@ -81,6 +83,7 @@ public record IdpOktaResponse : IJsonOnDeserialized
     /// <summary>
     /// The Organization Member Access Level for this connection.
     /// </summary>
+    [JsonAccess(JsonAccessType.ReadOnly)]
     [Optional]
     [JsonPropertyName("member_access_level")]
     public OrganizationMemberAccessLevelEnum? MemberAccessLevel { get; set; }

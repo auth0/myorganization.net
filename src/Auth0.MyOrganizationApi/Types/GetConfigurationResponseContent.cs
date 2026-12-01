@@ -23,6 +23,10 @@ public record GetConfigurationResponseContent : IJsonOnDeserialized
     public IdpConnectionDeletionBehaviorEnum? ConnectionDeletionBehavior { get; set; }
 
     [Optional]
+    [JsonPropertyName("organization_deletion_behavior")]
+    public OrganizationDeletionBehaviorEnum? OrganizationDeletionBehavior { get; set; }
+
+    [Optional]
     [JsonPropertyName("third_party_client_access")]
     public OrgThirdPartyClientAccessConfig? ThirdPartyClientAccess { get; set; }
 

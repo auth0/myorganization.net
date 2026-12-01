@@ -37,6 +37,11 @@ public record OrgDomain : IJsonOnDeserialized
     [JsonPropertyName("verification_host")]
     public required string VerificationHost { get; set; }
 
+    [JsonAccess(JsonAccessType.ReadOnly)]
+    [Optional]
+    [JsonPropertyName("identity_provider_association")]
+    public OrgDomainIdentityProviderAssociationEnum? IdentityProviderAssociation { get; set; }
+
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
 
