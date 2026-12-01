@@ -24,9 +24,19 @@ public partial interface IScimTokensClient
     );
 
     /// <summary>
+    /// Retrieve the metadata of a SCIM token specified by token ID for the Provisioning Configuration of an Identity Provider specified by ID for this Organization. The token value is never returned.
+    /// </summary>
+    WithRawResponseTask<IdpScimTokenBase> GetAsync(
+        string idpId,
+        string idpScimTokenId,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
     /// Revoke a SCIM token specified by token ID for the Provisioning Configuration of an Identity Provider specified by ID for this Organization.
     /// </summary>
-    Task DeleteAsync(
+    WithRawResponseTask DeleteAsync(
         string idpId,
         string idpScimTokenId,
         RequestOptions? options = null,

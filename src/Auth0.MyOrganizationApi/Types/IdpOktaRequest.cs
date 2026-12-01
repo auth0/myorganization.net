@@ -23,10 +23,6 @@ public record IdpOktaRequest : IJsonOnDeserialized
     [JsonPropertyName("options")]
     public required IdpOktaOptionsRequest Options { get; set; }
 
-    [Optional]
-    [JsonPropertyName("id")]
-    public string? Id { get; set; }
-
     /// <summary>
     /// The name of the identity provider
     /// </summary>
@@ -67,10 +63,6 @@ public record IdpOktaRequest : IJsonOnDeserialized
     [Optional]
     [JsonPropertyName("is_enabled")]
     public bool? IsEnabled { get; set; }
-
-    [Optional]
-    [JsonPropertyName("access_level")]
-    public OrganizationAccessLevelEnum? AccessLevel { get; set; }
 
     /// <summary>
     /// True if third-party applications can use it. If false, only first-party applications with the connection enabled can use it. Defaults to false.

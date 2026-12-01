@@ -17,6 +17,9 @@ public record IdentityProvidersConfig : IJsonOnDeserialized
     [JsonPropertyName("strategies")]
     public required IdentityProvidersConfigStrategyOverride Strategies { get; set; }
 
+    [JsonPropertyName("domain_aliases_config")]
+    public required IdentityProvidersConfigDomainAliases DomainAliasesConfig { get; set; }
+
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
 

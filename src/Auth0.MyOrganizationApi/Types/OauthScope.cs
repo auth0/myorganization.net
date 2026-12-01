@@ -121,6 +121,20 @@ public readonly record struct OauthScope : IStringEnum
     );
 
     /// <summary>
+    /// Start identity provider tests for organization
+    /// </summary>
+    public static readonly OauthScope CreateMyOrgIdentityProvidersTests = new(
+        Values.CreateMyOrgIdentityProvidersTests
+    );
+
+    /// <summary>
+    /// Read identity provider tests for organization
+    /// </summary>
+    public static readonly OauthScope ReadMyOrgIdentityProvidersTests = new(
+        Values.ReadMyOrgIdentityProvidersTests
+    );
+
+    /// <summary>
     /// Create a provisioning SCIM token for this identity provider
     /// </summary>
     public static readonly OauthScope CreateMyOrgIdentityProvidersScimTokens = new(
@@ -218,6 +232,26 @@ public readonly record struct OauthScope : IStringEnum
     public static readonly OauthScope DeleteMyOrgOrganizations = new(
         Values.DeleteMyOrgOrganizations
     );
+
+    /// <summary>
+    /// List connection groups for organization
+    /// </summary>
+    public static readonly OauthScope ReadMyOrgGroups = new(Values.ReadMyOrgGroups);
+
+    /// <summary>
+    /// List roles for a group in organization
+    /// </summary>
+    public static readonly OauthScope ReadMyOrgGroupRoles = new(Values.ReadMyOrgGroupRoles);
+
+    /// <summary>
+    /// Assign roles to a group in organization
+    /// </summary>
+    public static readonly OauthScope CreateMyOrgGroupRoles = new(Values.CreateMyOrgGroupRoles);
+
+    /// <summary>
+    /// Remove roles from a group in organization
+    /// </summary>
+    public static readonly OauthScope DeleteMyOrgGroupRoles = new(Values.DeleteMyOrgGroupRoles);
 
     public OauthScope(string value)
     {
@@ -412,6 +446,18 @@ public readonly record struct OauthScope : IStringEnum
             "delete:my_org:identity_providers_provisioning";
 
         /// <summary>
+        /// Start identity provider tests for organization
+        /// </summary>
+        public const string CreateMyOrgIdentityProvidersTests =
+            "create:my_org:identity_providers_tests";
+
+        /// <summary>
+        /// Read identity provider tests for organization
+        /// </summary>
+        public const string ReadMyOrgIdentityProvidersTests =
+            "read:my_org:identity_providers_tests";
+
+        /// <summary>
         /// Create a provisioning SCIM token for this identity provider
         /// </summary>
         public const string CreateMyOrgIdentityProvidersScimTokens =
@@ -498,5 +544,25 @@ public readonly record struct OauthScope : IStringEnum
         /// Delete this organization
         /// </summary>
         public const string DeleteMyOrgOrganizations = "delete:my_org:organizations";
+
+        /// <summary>
+        /// List connection groups for organization
+        /// </summary>
+        public const string ReadMyOrgGroups = "read:my_org:groups";
+
+        /// <summary>
+        /// List roles for a group in organization
+        /// </summary>
+        public const string ReadMyOrgGroupRoles = "read:my_org:group_roles";
+
+        /// <summary>
+        /// Assign roles to a group in organization
+        /// </summary>
+        public const string CreateMyOrgGroupRoles = "create:my_org:group_roles";
+
+        /// <summary>
+        /// Remove roles from a group in organization
+        /// </summary>
+        public const string DeleteMyOrgGroupRoles = "delete:my_org:group_roles";
     }
 }
