@@ -1,6 +1,6 @@
 # Reference
-## OrganizationDetails
-<details><summary><code>client.OrganizationDetails.<a href="/src/Auth0.MyOrganizationApi/OrganizationDetails/OrganizationDetailsClient.cs">DeleteAsync</a>()</code></summary>
+## Organization
+<details><summary><code>client.Organization.<a href="/src/Auth0.MyOrganizationApi/Organization/OrganizationClient.cs">DeleteAsync</a>() -> WithRawResponseTask</code></summary>
 <dl>
 <dd>
 
@@ -27,7 +27,7 @@ Permanently delete this Organization.
 <dd>
 
 ```csharp
-await client.OrganizationDetails.DeleteAsync();
+await client.Organization.DeleteAsync();
 ```
 </dd>
 </dl>
@@ -39,6 +39,7 @@ await client.OrganizationDetails.DeleteAsync();
 </dl>
 </details>
 
+## OrganizationDetails
 <details><summary><code>client.OrganizationDetails.<a href="/src/Auth0.MyOrganizationApi/OrganizationDetails/OrganizationDetailsClient.cs">GetAsync</a>() -> WithRawResponseTask&lt;OrgDetailsRead&gt;</code></summary>
 <dl>
 <dd>
@@ -156,7 +157,7 @@ await client.OrganizationDetails.UpdateAsync(
 <dl>
 <dd>
 
-Retrieve the My Organization API configuration. Returns only the `connection_deletion_behavior` and `allowed_strategies`. Identifier attributes such as `user_attribute_profile_id` and `connection_profile_id` are not included. Cache this information, as it does not change frequently.
+Retrieve the My Organization API configuration. Returns the `allowed_strategies`, `connection_deletion_behavior`, `organization_deletion_behavior`, and (when enabled) `third_party_client_access` settings. Identifier attributes such as `user_attribute_profile_id` and `connection_profile_id` are not included. Cache this information, as it does not change frequently.
 </dd>
 </dl>
 </dd>
@@ -214,10 +215,10 @@ Retrieve the user stores for the associated Organization.
 await client.Organization.UserStores.ListAsync(
     new ListOrganizationUserStoresRequestParameters
     {
-        MemberAccessLevel =
-        [
-            new List<OrganizationAccessLevelEnum?>() { OrganizationAccessLevelEnum.None },
-        ],
+        MemberAccessLevel = new List<OrganizationAccessLevelEnum?>()
+        {
+            OrganizationAccessLevelEnum.None,
+        },
         IsEnabled = true,
     }
 );
@@ -414,7 +415,7 @@ await client.Organization.Domains.GetAsync("domain_id");
 </dl>
 </details>
 
-<details><summary><code>client.Organization.Domains.<a href="/src/Auth0.MyOrganizationApi/Organization/Domains/DomainsClient.cs">DeleteAsync</a>(domainId)</code></summary>
+<details><summary><code>client.Organization.Domains.<a href="/src/Auth0.MyOrganizationApi/Organization/Domains/DomainsClient.cs">DeleteAsync</a>(domainId) -> WithRawResponseTask</code></summary>
 <dl>
 <dd>
 
@@ -468,6 +469,71 @@ await client.Organization.Domains.DeleteAsync("domain_id");
 </dl>
 </details>
 
+<details><summary><code>client.Organization.Domains.<a href="/src/Auth0.MyOrganizationApi/Organization/Domains/DomainsClient.cs">UpdateAsync</a>(domainId, UpdateOrganizationDomainRequestContent { ... }) -> WithRawResponseTask&lt;OrgDomain&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update an Auth0 Organization domain. Currently only `use_for_organization_discovery` can be updated. The value must be one of the `allowed_values` configured in the Organization Template.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Organization.Domains.UpdateAsync(
+    "domain_id",
+    new UpdateOrganizationDomainRequestContent { UseForOrganizationDiscovery = true }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**domainId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `UpdateOrganizationDomainRequestContent` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Organization IdentityProviders
 <details><summary><code>client.Organization.IdentityProviders.<a href="/src/Auth0.MyOrganizationApi/Organization/IdentityProviders/IdentityProvidersClient.cs">ListAsync</a>(ListOrganizationIdentityProvidersRequestParameters { ... }) -> WithRawResponseTask&lt;ListIdentityProvidersResponseContent&gt;</code></summary>
 <dl>
@@ -499,10 +565,10 @@ Retrieve the comprehensive list of identity providers and their respective confi
 await client.Organization.IdentityProviders.ListAsync(
     new ListOrganizationIdentityProvidersRequestParameters
     {
-        MemberAccessLevel =
-        [
-            new List<OrganizationAccessLevelEnum?>() { OrganizationAccessLevelEnum.None },
-        ],
+        MemberAccessLevel = new List<OrganizationAccessLevelEnum?>()
+        {
+            OrganizationAccessLevelEnum.None,
+        },
         IsEnabled = true,
     }
 );
@@ -658,7 +724,7 @@ await client.Organization.IdentityProviders.GetAsync("idp_id");
 </dl>
 </details>
 
-<details><summary><code>client.Organization.IdentityProviders.<a href="/src/Auth0.MyOrganizationApi/Organization/IdentityProviders/IdentityProvidersClient.cs">DeleteAsync</a>(idpId)</code></summary>
+<details><summary><code>client.Organization.IdentityProviders.<a href="/src/Auth0.MyOrganizationApi/Organization/IdentityProviders/IdentityProvidersClient.cs">DeleteAsync</a>(idpId) -> WithRawResponseTask</code></summary>
 <dl>
 <dd>
 
@@ -855,7 +921,7 @@ await client.Organization.IdentityProviders.UpdateAttributesAsync(
 </dl>
 </details>
 
-<details><summary><code>client.Organization.IdentityProviders.<a href="/src/Auth0.MyOrganizationApi/Organization/IdentityProviders/IdentityProvidersClient.cs">DetachAsync</a>(idpId)</code></summary>
+<details><summary><code>client.Organization.IdentityProviders.<a href="/src/Auth0.MyOrganizationApi/Organization/IdentityProviders/IdentityProvidersClient.cs">DetachAsync</a>(idpId) -> WithRawResponseTask</code></summary>
 <dl>
 <dd>
 
@@ -1039,7 +1105,7 @@ await client.Organization.Members.GetAsync(
 </details>
 
 ## Organization Memberships
-<details><summary><code>client.Organization.Memberships.<a href="/src/Auth0.MyOrganizationApi/Organization/Memberships/MembershipsClient.cs">DeleteMembershipsAsync</a>(DeleteOrganizationMembershipsRequestParameters { ... })</code></summary>
+<details><summary><code>client.Organization.Memberships.<a href="/src/Auth0.MyOrganizationApi/Organization/Memberships/MembershipsClient.cs">DeleteMembershipsAsync</a>(DeleteOrganizationMembershipsRequestParameters { ... }) -> WithRawResponseTask</code></summary>
 <dl>
 <dd>
 
@@ -1232,7 +1298,7 @@ await client.Organization.Invitations.CreateAsync(
 </dl>
 </details>
 
-<details><summary><code>client.Organization.Invitations.<a href="/src/Auth0.MyOrganizationApi/Organization/Invitations/InvitationsClient.cs">DeleteAsync</a>(DeleteMemberInvitationsRequestContent { ... })</code></summary>
+<details><summary><code>client.Organization.Invitations.<a href="/src/Auth0.MyOrganizationApi/Organization/Invitations/InvitationsClient.cs">DeleteAsync</a>(DeleteMemberInvitationsRequestContent { ... }) -> WithRawResponseTask</code></summary>
 <dl>
 <dd>
 
@@ -1436,7 +1502,7 @@ await client.Organization.Roles.ListAsync(
 <dl>
 <dd>
 
-Retrieve the [Connection Profile](https://auth0.com/docs/authenticate/enterprise-connections/connection-profile) for this application. You should cache this information as it does not change frequently.
+Retrieve the [Connection Profile](https://auth0.com/docs/authenticate/enterprise-connections/connection-profile) for this application. When a User Attribute Profile is configured, each strategy also includes `user_attributes`: the fields an administrator must configure in their identity provider for that strategy, available before an identity provider exists. You should cache this information as it does not change frequently.
 </dd>
 </dl>
 </dd>
@@ -1453,6 +1519,141 @@ Retrieve the [Connection Profile](https://auth0.com/docs/authenticate/enterprise
 ```csharp
 await client.Organization.Configuration.IdentityProviders.GetAsync();
 ```
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Organization Configuration IdentityProviderInstructions
+<details><summary><code>client.Organization.Configuration.IdentityProviderInstructions.<a href="/src/Auth0.MyOrganizationApi/Organization/Configuration/IdentityProviderInstructions/IdentityProviderInstructionsClient.cs">GetAsync</a>(strategy, GetIdentityProviderInstructionsRequestParameters { ... }) -> WithRawResponseTask&lt;GetIdentityProviderInstructionsResponseContent&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieve the step-by-step instructions a client should render to guide an administrator through creating an identity provider of the given strategy. The response describes an ordered list of pages, each containing an ordered list of content items. Content items are either Markdown prose or a reference to an interactive component the client is responsible for rendering. Instructions do not depend on any existing identity provider, so you should cache this information; it does not change frequently.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Organization.Configuration.IdentityProviderInstructions.GetAsync(
+    IdpStrategyEnum.Adfs,
+    new GetIdentityProviderInstructionsRequestParameters { Locale = IdpInstructionsLocaleEnum.En }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**strategy:** `IdpStrategyEnum` — The identity provider strategy.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `GetIdentityProviderInstructionsRequestParameters` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Organization Configuration IdentityProviderProvisioningInstructions
+<details><summary><code>client.Organization.Configuration.IdentityProviderProvisioningInstructions.<a href="/src/Auth0.MyOrganizationApi/Organization/Configuration/IdentityProviderProvisioningInstructions/IdentityProviderProvisioningInstructionsClient.cs">GetAsync</a>(strategy, GetIdentityProviderProvisioningInstructionsRequestParameters { ... }) -> WithRawResponseTask&lt;GetIdentityProviderProvisioningInstructionsResponseContent&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieve the step-by-step instructions a client should render to guide an administrator through setting up user provisioning for an identity provider of the given strategy. The response describes an ordered list of pages, each containing an ordered list of content items. Content items are either Markdown prose or a reference to an interactive component the client is responsible for rendering; components such as the SCIM endpoint URL and the bearer token are named rather than inlined, because the instructions themselves carry no organization-specific data. Instructions do not depend on any existing identity provider, so you should cache this information; it does not change frequently.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Organization.Configuration.IdentityProviderProvisioningInstructions.GetAsync(
+    IdpStrategyEnum.Adfs,
+    new GetIdentityProviderProvisioningInstructionsRequestParameters
+    {
+        Locale = IdpInstructionsLocaleEnum.En,
+    }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**strategy:** `IdpStrategyEnum` — The identity provider strategy.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `GetIdentityProviderProvisioningInstructionsRequestParameters` 
+    
 </dd>
 </dl>
 </dd>
@@ -1639,7 +1840,7 @@ await client.Organization.IdentityProviders.Domains.CreateAsync(
 </dl>
 </details>
 
-<details><summary><code>client.Organization.IdentityProviders.Domains.<a href="/src/Auth0.MyOrganizationApi/Organization/IdentityProviders/Domains/DomainsClient.cs">DeleteAsync</a>(idpId, domain)</code></summary>
+<details><summary><code>client.Organization.IdentityProviders.Domains.<a href="/src/Auth0.MyOrganizationApi/Organization/IdentityProviders/Domains/DomainsClient.cs">DeleteAsync</a>(idpId, domain) -> WithRawResponseTask</code></summary>
 <dl>
 <dd>
 
@@ -1810,7 +2011,7 @@ await client.Organization.IdentityProviders.Provisioning.CreateAsync("idp_id");
 </dl>
 </details>
 
-<details><summary><code>client.Organization.IdentityProviders.Provisioning.<a href="/src/Auth0.MyOrganizationApi/Organization/IdentityProviders/Provisioning/ProvisioningClient.cs">DeleteAsync</a>(idpId)</code></summary>
+<details><summary><code>client.Organization.IdentityProviders.Provisioning.<a href="/src/Auth0.MyOrganizationApi/Organization/IdentityProviders/Provisioning/ProvisioningClient.cs">DeleteAsync</a>(idpId) -> WithRawResponseTask</code></summary>
 <dl>
 <dd>
 
@@ -1918,6 +2119,438 @@ await client.Organization.IdentityProviders.Provisioning.UpdateAttributesAsync(
 <dd>
 
 **request:** `Dictionary<string, object?>` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Organization IdentityProviders DirectoryProvisioning
+<details><summary><code>client.Organization.IdentityProviders.DirectoryProvisioning.<a href="/src/Auth0.MyOrganizationApi/Organization/IdentityProviders/DirectoryProvisioning/DirectoryProvisioningClient.cs">GetAsync</a>(idpId) -> WithRawResponseTask&lt;DirectoryProvisioningConfig&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieve the Directory Provisioning Configuration for an Identity Provider specified by ID for this Organization.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Organization.IdentityProviders.DirectoryProvisioning.GetAsync("idp_id");
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**idpId:** `string` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Organization.IdentityProviders.DirectoryProvisioning.<a href="/src/Auth0.MyOrganizationApi/Organization/IdentityProviders/DirectoryProvisioning/DirectoryProvisioningClient.cs">CreateAsync</a>(idpId, Dictionary&lt;string, object?&gt; { ... }) -> WithRawResponseTask&lt;CreateDirectoryProvisioningResponseContent&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Start the Google Workspace directory provisioning consent flow for an Identity Provider specified by ID for this Organization. Returns a `provisioning_ticket_url` — an Auth0-hosted ticket URL that the Organization administrator opens in a new tab, which redirects to the Google admin-consent screen to grant access. The directory synchronization configuration is not created at this point — it is created only once consent completes, which is detected by polling `POST /identity-providers/{idp_id}/directory-provisioning/verify`. Calling this endpoint again while a flow is in progress returns the existing ticket URL rather than starting a new one.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Organization.IdentityProviders.DirectoryProvisioning.CreateAsync(
+    "idp_id",
+    new Dictionary<string, object?>() { { "key", "value" } }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**idpId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Dictionary<string, object?>` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Organization.IdentityProviders.DirectoryProvisioning.<a href="/src/Auth0.MyOrganizationApi/Organization/IdentityProviders/DirectoryProvisioning/DirectoryProvisioningClient.cs">DeleteAsync</a>(idpId) -> WithRawResponseTask</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete the Directory Provisioning Configuration for an Identity Provider specified by ID for this Organization. Succeeds with 204 even if no Directory Provisioning Configuration exists.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Organization.IdentityProviders.DirectoryProvisioning.DeleteAsync("idp_id");
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**idpId:** `string` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Organization.IdentityProviders.DirectoryProvisioning.<a href="/src/Auth0.MyOrganizationApi/Organization/IdentityProviders/DirectoryProvisioning/DirectoryProvisioningClient.cs">UpdateAsync</a>(idpId, UpdateDirectoryProvisioningRequestContent { ... }) -> WithRawResponseTask&lt;DirectoryProvisioningConfig&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update the Directory Provisioning Configuration for an Identity Provider specified by ID for this Organization.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Organization.IdentityProviders.DirectoryProvisioning.UpdateAsync(
+    "idp_id",
+    new UpdateDirectoryProvisioningRequestContent { SynchronizeAutomatically = true }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**idpId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `UpdateDirectoryProvisioningRequestContent` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Organization.IdentityProviders.DirectoryProvisioning.<a href="/src/Auth0.MyOrganizationApi/Organization/IdentityProviders/DirectoryProvisioning/DirectoryProvisioningClient.cs">VerifyAsync</a>(idpId, Dictionary&lt;string, object?&gt; { ... }) -> WithRawResponseTask&lt;VerifyDirectoryProvisioningResponseContent&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Poll the status of the Google Workspace directory provisioning consent flow for an Identity Provider specified by ID for this Organization, at a minimum interval of 5000 ms. Returns `waiting` until the administrator completes consent, then `complete` once the directory synchronization configuration exists (with automatic synchronization initially disabled).
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Organization.IdentityProviders.DirectoryProvisioning.VerifyAsync(
+    "idp_id",
+    new Dictionary<string, object?>() { { "key", "value" } }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**idpId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Dictionary<string, object?>` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Organization IdentityProviders Tests
+<details><summary><code>client.Organization.IdentityProviders.Tests.<a href="/src/Auth0.MyOrganizationApi/Organization/IdentityProviders/Tests/TestsClient.cs">CreateAsync</a>(idpId, Dictionary&lt;string, object?&gt; { ... }) -> WithRawResponseTask&lt;CreateIdpTestResponseContent&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Start a test of an Identity Provider specified by ID for this Organization. The test is created with status `in_progress`. Open the returned `test_url` to sign in with the Identity Provider; once sign-in completes, the status changes to `success` or `error`. If sign-in is not completed, the test remains `in_progress` until it expires. Retrieve the result by polling `GET /identity-providers/{idp_id}/tests/{test_id}`. Tests expire at `expires_at` and are then no longer available. Each call starts a new test; to retry a test (for example, if the URL expired or the tab was blocked), call this endpoint again. Only one test is kept per Identity Provider in the Organization: starting a test replaces the previous one, whose `id` and `test_url` stop working.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Organization.IdentityProviders.Tests.CreateAsync(
+    "idp_id",
+    new Dictionary<string, object?>() { { "key", "value" } }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**idpId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Dictionary<string, object?>` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Organization.IdentityProviders.Tests.<a href="/src/Auth0.MyOrganizationApi/Organization/IdentityProviders/Tests/TestsClient.cs">GetAsync</a>(idpId, testId) -> WithRawResponseTask&lt;GetIdpTestResponseContent&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieve an Identity Provider test specified by ID, as returned by `POST /identity-providers/{idp_id}/tests`. Clients should poll at an interval of approximately 5000 ms until a terminal status (`success` or `error`) is returned. Tests expire at `expires_at`; once a test expires, or is replaced because a newer test was started for the same Identity Provider, this endpoint returns `404`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Organization.IdentityProviders.Tests.GetAsync("idp_id", "test_id");
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**idpId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**testId:** `string` 
     
 </dd>
 </dl>
@@ -2049,7 +2682,72 @@ await client.Organization.IdentityProviders.Provisioning.ScimTokens.CreateAsync(
 </dl>
 </details>
 
-<details><summary><code>client.Organization.IdentityProviders.Provisioning.ScimTokens.<a href="/src/Auth0.MyOrganizationApi/Organization/IdentityProviders/Provisioning/ScimTokens/ScimTokensClient.cs">DeleteAsync</a>(idpId, idpScimTokenId)</code></summary>
+<details><summary><code>client.Organization.IdentityProviders.Provisioning.ScimTokens.<a href="/src/Auth0.MyOrganizationApi/Organization/IdentityProviders/Provisioning/ScimTokens/ScimTokensClient.cs">GetAsync</a>(idpId, idpScimTokenId) -> WithRawResponseTask&lt;IdpScimTokenBase&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieve the metadata of a SCIM token specified by token ID for the Provisioning Configuration of an Identity Provider specified by ID for this Organization. The token value is never returned.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Organization.IdentityProviders.Provisioning.ScimTokens.GetAsync(
+    "idp_id",
+    "idp_scim_token_id"
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**idpId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**idpScimTokenId:** `string` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Organization.IdentityProviders.Provisioning.ScimTokens.<a href="/src/Auth0.MyOrganizationApi/Organization/IdentityProviders/Provisioning/ScimTokens/ScimTokensClient.cs">DeleteAsync</a>(idpId, idpScimTokenId) -> WithRawResponseTask</code></summary>
 <dl>
 <dd>
 
@@ -2235,7 +2933,7 @@ await client.Organization.Members.Roles.ListAsync(
 </dl>
 </details>
 
-<details><summary><code>client.Organization.Members.Roles.<a href="/src/Auth0.MyOrganizationApi/Organization/Members/Roles/RolesClient.cs">AssignAsync</a>(userId, OrganizationMemberRolesChangeRequestContent { ... })</code></summary>
+<details><summary><code>client.Organization.Members.Roles.<a href="/src/Auth0.MyOrganizationApi/Organization/Members/Roles/RolesClient.cs">AssignAsync</a>(userId, OrganizationMemberRolesChangeRequestContent { ... }) -> WithRawResponseTask</code></summary>
 <dl>
 <dd>
 
@@ -2303,7 +3001,7 @@ await client.Organization.Members.Roles.AssignAsync(
 </dl>
 </details>
 
-<details><summary><code>client.Organization.Members.Roles.<a href="/src/Auth0.MyOrganizationApi/Organization/Members/Roles/RolesClient.cs">UnassignAsync</a>(userId, OrganizationMemberRolesChangeRequestContent { ... })</code></summary>
+<details><summary><code>client.Organization.Members.Roles.<a href="/src/Auth0.MyOrganizationApi/Organization/Members/Roles/RolesClient.cs">UnassignAsync</a>(userId, OrganizationMemberRolesChangeRequestContent { ... }) -> WithRawResponseTask</code></summary>
 <dl>
 <dd>
 

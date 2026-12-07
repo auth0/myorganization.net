@@ -39,8 +39,18 @@ public partial interface IDomainsClient
     /// <summary>
     /// Delete an Auth0 Organization domain using its unique domain ID, including all associated details and verification status.
     /// </summary>
-    Task DeleteAsync(
+    WithRawResponseTask DeleteAsync(
         string domainId,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Update an Auth0 Organization domain. Currently only `use_for_organization_discovery` can be updated. The value must be one of the `allowed_values` configured in the Organization Template.
+    /// </summary>
+    WithRawResponseTask<OrgDomain> UpdateAsync(
+        string domainId,
+        UpdateOrganizationDomainRequestContent request,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
     );

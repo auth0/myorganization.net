@@ -9,6 +9,10 @@ public record CreateOrganizationDomainRequestContent
     [JsonPropertyName("domain")]
     public required string Domain { get; set; }
 
+    [Optional]
+    [JsonPropertyName("use_for_organization_discovery")]
+    public bool? UseForOrganizationDiscovery { get; set; }
+
     /// <inheritdoc />
     public override string ToString()
     {

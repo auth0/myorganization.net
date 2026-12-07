@@ -22,6 +22,10 @@ public record IdentityProvidersConfigProvisioningConfiguration : IJsonOnDeserial
     [JsonPropertyName("scim")]
     public Optional<IdentityProvidersConfigProvisioningConfigurationScim?> Scim { get; set; }
 
+    [Nullable, Optional]
+    [JsonPropertyName("google_workspace")]
+    public Optional<IdentityProvidersConfigProvisioningConfigurationGoogleWorkspace?> GoogleWorkspace { get; set; }
+
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
 

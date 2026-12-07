@@ -12,6 +12,10 @@ public readonly record struct IdentityProvidersConfigProvisioningMethodsEnum : I
 {
     public static readonly IdentityProvidersConfigProvisioningMethodsEnum Scim = new(Values.Scim);
 
+    public static readonly IdentityProvidersConfigProvisioningMethodsEnum GoogleWorkspace = new(
+        Values.GoogleWorkspace
+    );
+
     public IdentityProvidersConfigProvisioningMethodsEnum(string value)
     {
         Value = value;
@@ -116,5 +120,7 @@ public readonly record struct IdentityProvidersConfigProvisioningMethodsEnum : I
     public static class Values
     {
         public const string Scim = "scim";
+
+        public const string GoogleWorkspace = "google_workspace";
     }
 }

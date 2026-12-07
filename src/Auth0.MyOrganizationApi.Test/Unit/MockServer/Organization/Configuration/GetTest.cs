@@ -18,10 +18,17 @@ public class GetTest : BaseMockServerTest
                 "pingfederate"
               ],
               "connection_deletion_behavior": "allow",
+              "organization_deletion_behavior": "allow_if_empty",
               "third_party_client_access": {
                 "default_value": "allow",
                 "allowed_values": [
                   "allow"
+                ]
+              },
+              "use_for_organization_discovery": {
+                "default_value": true,
+                "allowed_values": [
+                  true
                 ]
               }
             }

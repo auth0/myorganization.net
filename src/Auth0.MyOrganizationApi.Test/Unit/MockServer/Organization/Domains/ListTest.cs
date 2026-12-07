@@ -19,13 +19,15 @@ public class ListTest : BaseMockServerTest
                   "domain": "acme.com",
                   "status": "pending",
                   "verification_txt": "dove_text=asdfpiujnlewp-23849jdkfjzxcfpiawer",
-                  "verification_host": "_ss-verification.org_zW1UHutvkVWSWdCC.acme.com"
+                  "verification_host": "_ss-verification.org_zW1UHutvkVWSWdCC.acme.com",
+                  "use_for_organization_discovery": true
                 },
                 {
                   "domain": "roadrunner.com",
                   "status": "failed",
                   "verification_txt": "dove_text=bcxzpiujnlewp-23849jdkfjzxcfpiawer",
-                  "verification_host": "_ss-verification.org_nW1UHutvkVWSWdCG.acme.com"
+                  "verification_host": "_ss-verification.org_nW1UHutvkVWSWdCG.acme.com",
+                  "use_for_organization_discovery": true
                 }
               ]
             }

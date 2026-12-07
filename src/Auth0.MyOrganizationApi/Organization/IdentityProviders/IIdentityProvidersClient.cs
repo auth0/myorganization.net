@@ -7,6 +7,8 @@ public partial interface IIdentityProvidersClient
 {
     public Auth0.MyOrganizationApi.Organization.IdentityProviders.IDomainsClient Domains { get; }
     public IProvisioningClient Provisioning { get; }
+    public IDirectoryProvisioningClient DirectoryProvisioning { get; }
+    public ITestsClient Tests { get; }
 
     /// <summary>
     /// Retrieve the comprehensive list of identity providers and their respective configurations associated with an Auth0 Organization.
@@ -38,7 +40,7 @@ public partial interface IIdentityProvidersClient
     /// <summary>
     /// Delete an Identity Provider specified by ID from this Organization. This will remove the association and delete the underlying Identity Provider. Members will no longer be able to authenticate using this Identity Provider.
     /// </summary>
-    Task DeleteAsync(
+    WithRawResponseTask DeleteAsync(
         string idpId,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
@@ -67,7 +69,7 @@ public partial interface IIdentityProvidersClient
     /// <summary>
     /// Remove an Identity Provider specified by ID from this Organization. This only removes the association; the underlying Identity Provider is not deleted. Members will no longer be able to authenticate using this Identity Provider.
     /// </summary>
-    Task DetachAsync(
+    WithRawResponseTask DetachAsync(
         string idpId,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default

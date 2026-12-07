@@ -13,7 +13,6 @@ public class GetTest : BaseMockServerTest
     {
         const string mockResponse = """
             {
-              "id": "con_zW1UHutvkVWSWdCC",
               "name": "oidcIdp",
               "strategy": "oidc",
               "domains": [
@@ -23,8 +22,6 @@ public class GetTest : BaseMockServerTest
               "show_as_button": true,
               "assign_membership_on_login": false,
               "is_enabled": true,
-              "access_level": "readonly",
-              "member_access_level": "none",
               "use_for_third_party_client_access": true,
               "cross_app_access_resource_app": {
                 "status": "enabled"
