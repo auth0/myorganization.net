@@ -7,7 +7,10 @@ public partial class ClientOptions
 {
     private string _baseUrl = MyOrganizationApiClientEnvironment.Default;
 
-    public ClientOptions() { }
+    public ClientOptions()
+    {
+        SeedTelemetryHeader();
+    }
 
     internal ClientOptions(ClientOptions other)
     {

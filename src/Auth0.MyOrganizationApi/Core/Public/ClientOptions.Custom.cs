@@ -21,11 +21,12 @@ public partial class ClientOptions
     /// both of which are applied after <see cref="Headers"/>.
     /// </para>
     /// <para>
-    /// This is the only explicit parameterless constructor: the generated
-    /// <c>ClientOptions.cs</c> must not declare one, or the build fails with CS0111.
+    /// Called from the parameterless constructor in the generated <c>ClientOptions.cs</c>.
+    /// The generator emits its own parameterless constructor, so declaring a second one
+    /// here fails the build with CS0111.
     /// </para>
     /// </remarks>
-    public ClientOptions()
+    private void SeedTelemetryHeader()
     {
         Headers["Auth0-Client"] = CreateAgentString();
     }
