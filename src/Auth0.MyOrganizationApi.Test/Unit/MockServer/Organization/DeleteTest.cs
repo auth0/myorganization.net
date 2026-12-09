@@ -1,7 +1,7 @@
 using Auth0.MyOrganizationApi.Test.Unit.MockServer;
 using NUnit.Framework;
 
-namespace Auth0.MyOrganizationApi.Test.Unit.MockServer.OrganizationDetails;
+namespace Auth0.MyOrganizationApi.Test.Unit.MockServer.Organization;
 
 [TestFixture]
 [Parallelizable(ParallelScope.Self)]
@@ -14,6 +14,6 @@ public class DeleteTest : BaseMockServerTest
             .Given(WireMock.RequestBuilders.Request.Create().WithPath("/").UsingDelete())
             .RespondWith(WireMock.ResponseBuilders.Response.Create().WithStatusCode(200));
 
-        Assert.DoesNotThrowAsync(async () => await Client.OrganizationDetails.DeleteAsync());
+        Assert.DoesNotThrowAsync(async () => await Client.Organization.DeleteAsync());
     }
 }

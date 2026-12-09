@@ -30,6 +30,10 @@ public record IdentityProviderConfigSamlp : IJsonOnDeserialized
     [JsonPropertyName("provisioning")]
     public Optional<IdentityProvidersConfigProvisioningConfiguration?> Provisioning { get; set; }
 
+    [Optional]
+    [JsonPropertyName("user_attributes")]
+    public Dictionary<string, IdentityProvidersConfigUserAttribute>? UserAttributes { get; set; }
+
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
 
